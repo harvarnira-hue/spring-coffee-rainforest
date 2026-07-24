@@ -23,10 +23,12 @@
 | 桌面关键路径 | in-app browser `http://localhost:3002/` | pass | 门头转场、菜单、三题/返回/结果、拆解、产地、行动入口 |
 | 响应式 | 375 / 768 / 1280 浏览器视口 | pass | 三档均 `scrollWidth == clientWidth`，无横向溢出 |
 | 资源加载 | 浏览器检查所有关键图片 | pass | 门头、室内、产品主图、拆解图、产地图均完整加载 |
-| 私有生产预览 | Sites 部署与线上浏览器复核 | pending | 完成版本保存后补录 |
+| 私有生产预览 | Sites 版本 2 / 生产部署 | pass | `https://spring-coffee-rainforest-2026.hannahkoontz33.chatgpt.site`；部署 succeeded，平台生成生产截图 |
+| 私有访问闸门 | in-app browser 打开生产 URL | pass with limit | 正确进入 ChatGPT 登录闸门；浏览器无站点所有者会话，未在生产域内重复点击全链路 |
 
 ## Gaps
 
 - Not verified: 真实品牌菜单与产地批次。
 - Why: 用户尚未提供官方素材。
 - Follow-up: 品牌确认后替换 `app/lib/coffee.ts` 与 `public/images`。
+- Production QA limit: 私有站点需要所有者 ChatGPT 会话；自动化浏览器只能确认登录闸门，生产域内交互由本地同构构建与 Sites 成功截图共同覆盖。

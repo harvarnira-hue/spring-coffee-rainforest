@@ -6,6 +6,8 @@
 | 2026-07-25 05:26 | code-reviewer | 全树规则、类型、lint、构建、渲染 | pass，无阻塞项 | 低 | yes |
 | 2026-07-25 05:27 | security-reviewer | 依赖、秘密、Worker、资源元数据 | pass，依赖漏洞为 0 | 低 | yes |
 | 2026-07-25 05:28 | context-reviewer | 对照扩展故事板 | 发现转场时序、专属主图、逐层操作、CTA 与安全头差异 | 中 | yes，均已实现或明确概念边界 |
+| 2026-07-25 05:47 | main-agent | Sites 生产部署 | 版本 1 因未提交 `build/sites-vite-plugin.ts` 构建失败 | 中 | yes，根因修复并提交 |
+| 2026-07-25 05:52 | main-agent | Sites 私有生产预览 | 版本 2 部署 succeeded，生产 URL 与平台截图已生成 | 低 | yes |
 
 ## Runtime Audit
 
