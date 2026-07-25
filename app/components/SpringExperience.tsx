@@ -1,27 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { CoffeeMenu } from "./CoffeeMenu";
-import { CoffeeReveal } from "./CoffeeReveal";
-import { Hero } from "./Hero";
-import { OriginStory } from "./OriginStory";
-import { TastingQuiz } from "./TastingQuiz";
-import { TrialSection } from "./TrialSection";
-import {
-  findCoffee,
-  type CoffeeId,
-  type CoffeeProfile,
-} from "@/app/lib/coffee";
+import { useEffect, useRef } from "react";
+import { DrinkLab } from "./DrinkLab";
+import { ImmersiveEntrance } from "./ImmersiveEntrance";
+import { ProposalStory } from "./ProposalStory";
+import { SpaceProof } from "./SpaceProof";
+
+function scrollTo(id: string) {
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  document
+    .getElementById(id)
+    ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+}
 
 export function SpringExperience() {
   const rootRef = useRef<HTMLElement>(null);
-  const [activeId, setActiveId] = useState<CoffeeId>("mist");
-  const [answers, setAnswers] = useState<readonly number[]>([]);
-  const [result, setResult] = useState<CoffeeProfile | null>(null);
-  const activeProfile = result ?? findCoffee(activeId);
 
   useEffect(() => {
     if (!rootRef.current) {
@@ -46,12 +44,7 @@ export function SpringExperience() {
 
     const context = gsap.context(() => {
       gsap.fromTo(
-        ".hero__image",
-        { scale: 1.06 },
-        { scale: 1, duration: 2.1, ease: "power3.out" },
-      );
-      gsap.fromTo(
-        ".hero-reveal",
+        ".entrance__copy > *, .entrance__control",
         { autoAlpha: 0, y: 34 },
         {
           autoAlpha: 1,
@@ -79,14 +72,14 @@ export function SpringExperience() {
           },
         );
       });
-      gsap.to(".origin-media img", {
-        yPercent: 6,
+      gsap.to(".entrance__garden", {
+        scale: 1.04,
         ease: "none",
         scrollTrigger: {
-          trigger: ".origin-section",
-          start: "top bottom",
+          trigger: ".entrance",
+          start: "top top",
           end: "bottom top",
-          scrub: 0.8,
+          scrub: 1,
         },
       });
     }, rootRef);
@@ -98,50 +91,12 @@ export function SpringExperience() {
     };
   }, []);
 
-  const scrollTo = (id: string) => {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-  };
-
-  const selectCoffee = (id: CoffeeId) => {
-    setActiveId(id);
-    setResult(null);
-    window.setTimeout(() => scrollTo("reveal"), 120);
-  };
-
-  const completeQuiz = (profile: CoffeeProfile) => {
-    setResult(profile);
-    setActiveId(profile.id);
-    window.setTimeout(() => scrollTo("reveal"), 900);
-  };
-
-  const resetQuiz = () => {
-    setAnswers([]);
-    setResult(null);
-  };
-
   return (
     <main className="experience" ref={rootRef}>
-      <Hero onEnter={() => scrollTo("menu")} />
-      <CoffeeMenu
-        activeId={activeId}
-        onSelect={selectCoffee}
-        onStartQuiz={() => scrollTo("quiz")}
-      />
-      <TastingQuiz
-        answerIndexes={answers}
-        result={result}
-        onAnswersChange={setAnswers}
-        onComplete={completeQuiz}
-        onReset={resetQuiz}
-      />
-      <CoffeeReveal key={activeProfile.id} profile={activeProfile} />
-      <OriginStory />
-      <TrialSection />
+      <ImmersiveEntrance onEnter={() => scrollTo("proposal-intro")} />
+      <SpaceProof />
+      <DrinkLab />
+      <ProposalStory />
     </main>
   );
 }

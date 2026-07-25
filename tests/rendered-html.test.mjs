@@ -28,10 +28,16 @@ test("server-renders the spring coffee experience", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>春咖咖 · 从一场雨，进入一杯咖啡<\/title>/i);
-  assert.match(html, /推门入境/);
-  assert.match(html, /三种雨林性格/);
-  assert.match(html, /把这一杯，拆给你看/);
-  assert.match(html, /72H/);
+  assert.match(
+    html,
+    /<title>春咖咖 · 把合作变成一段可体验的提案<\/title>/i,
+  );
+  assert.match(html, /拖动门头，进入提案/);
+  assert.match(html, /真实空间，是合作的第一份材料/);
+  assert.match(html, /把这杯，/);
+  assert.match(html, /拆开来看/);
+  assert.match(html, /合作方案，/);
+  assert.match(html, /不放在最后/);
+  assert.match(html, /支创意团队/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/);
 });

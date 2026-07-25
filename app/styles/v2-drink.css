@@ -1,0 +1,192 @@
+.drink-lab {
+  background:
+    linear-gradient(180deg, var(--charred), transparent 20%),
+    radial-gradient(circle at 70% 45%, color-mix(in srgb, var(--fruit) 12%, transparent), transparent 28rem),
+    var(--forest-deep);
+}
+
+.drink-selector {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.drink-selector button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-3) 0;
+  background: transparent;
+  color: var(--bone-muted);
+  cursor: pointer;
+  font-size: var(--type-sm);
+  transition:
+    border-color 240ms ease,
+    color 240ms ease;
+}
+
+.drink-selector button[aria-pressed="true"] {
+  border-color: var(--fruit);
+  color: var(--bone);
+}
+
+.drink-selector button span {
+  color: var(--fruit);
+  font-size: var(--type-xs);
+}
+
+.drink-workbench {
+  display: grid;
+  min-height: 46rem;
+  grid-template-columns: minmax(0, 1.6fr) minmax(20rem, 0.68fr);
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--charred) 86%, transparent);
+  box-shadow: var(--shadow-deep);
+}
+
+.drink-stage {
+  --drink-rotate: 0deg;
+  --drink-tilt: 0deg;
+  --drink-shift: 0px;
+  position: relative;
+  min-height: 46rem;
+  overflow: hidden;
+  cursor: grab;
+  perspective: 75rem;
+  touch-action: none;
+  user-select: none;
+}
+
+.drink-stage[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.drink-stage__orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(72%, 37rem);
+  aspect-ratio: 1.7;
+  border: 1px solid color-mix(in srgb, var(--copper) 36%, transparent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-6deg);
+  transition: opacity 400ms ease;
+}
+
+.drink-stage__media {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(48%, 22rem);
+  aspect-ratio: 0.72;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--bone) 26%, transparent);
+  box-shadow: 0 2rem 4rem color-mix(in srgb, var(--black) 54%, transparent);
+  transform:
+    translate(-50%, -50%)
+    rotateX(var(--drink-tilt))
+    rotateY(var(--drink-rotate))
+    translateZ(2rem);
+  transform-style: preserve-3d;
+  transition:
+    width 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drink-stage__media img {
+  object-fit: cover;
+  object-position: center 44%;
+  transform: scale(1.08);
+}
+
+.drink-stage__reflection {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 24%,
+    color-mix(in srgb, var(--white) 16%, transparent) 46%,
+    transparent 62%
+  );
+  transform: translateX(var(--drink-shift));
+  pointer-events: none;
+}
+
+.drink-layer {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  width: min(15.5rem, 27%);
+  gap: var(--space-1);
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--copper) 52%, transparent);
+  padding: var(--space-3) 0;
+  background: color-mix(in srgb, var(--charred) 92%, transparent);
+  color: var(--bone);
+  cursor: pointer;
+  opacity: 0;
+  text-align: left;
+  transform: translate3d(0, 1rem, 0) scale(0.96);
+  transition:
+    opacity 360ms ease,
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease;
+}
+
+.drink-layer[data-position="0"] {
+  top: 12%;
+  left: 5%;
+}
+
+.drink-layer[data-position="1"] {
+  top: 15%;
+  right: 5%;
+}
+
+.drink-layer[data-position="2"] {
+  bottom: 16%;
+  left: 5%;
+}
+
+.drink-layer[data-position="3"] {
+  right: 10%;
+  bottom: 13%;
+}
+
+.drink-workbench[data-exploded="true"] .drink-layer {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.drink-layer[data-active="true"] {
+  border-color: var(--fruit);
+}
+
+.drink-layer span {
+  color: var(--moss-bright);
+  font-size: var(--type-xs);
+  letter-spacing: 0.13em;
+}
+
+.drink-layer strong {
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.drink-stage__hint {
+  position: absolute;
+  bottom: var(--space-5);
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--bone-muted);
+  font-size: var(--type-xs);
+  letter-spacing: 0.08em;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}

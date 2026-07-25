@@ -1,0 +1,243 @@
+@media (max-width: 68rem) {
+  .entrance__architecture {
+    inset: 16% 4% 12%;
+  }
+
+  .entrance__architecture img {
+    object-position: 62% center;
+  }
+
+  .entrance__shade {
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--black) 42%, transparent), transparent 36%),
+      linear-gradient(90deg, color-mix(in srgb, var(--black) 76%, transparent), transparent 82%),
+      linear-gradient(0deg, color-mix(in srgb, var(--black) 76%, transparent), transparent 48%);
+  }
+
+  .entrance__copy {
+    top: 24%;
+    width: min(42rem, 70vw);
+  }
+
+  .entrance__copy h1 {
+    font-size: clamp(3.25rem, 7.4vw, 4.1rem);
+  }
+
+  .section-heading,
+  .proposal__header {
+    grid-template-columns: 1fr;
+  }
+
+  .space-grid {
+    min-height: 42rem;
+  }
+
+  .drink-workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .drink-inspector {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .proposal-timeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 48rem) {
+  :root {
+    --page-gutter: 1.25rem;
+    --space-10: 6rem;
+  }
+
+  .material-label {
+    max-width: 7.5rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  .entrance {
+    min-height: 54rem;
+  }
+
+  .entrance__architecture {
+    inset: 16% 1.25rem 21%;
+  }
+
+  .entrance__copy {
+    top: 19%;
+    width: calc(100% - 2 * var(--page-gutter));
+  }
+
+  .entrance__copy h1 {
+    max-width: 24rem;
+    font-size: 2.4rem;
+  }
+
+  .entrance__copy > p:last-child {
+    max-width: 20rem;
+    font-size: var(--type-sm);
+  }
+
+  .entrance__control {
+    right: var(--page-gutter);
+    bottom: 4.5rem;
+    left: var(--page-gutter);
+    width: auto;
+  }
+
+  .entrance__status {
+    right: var(--page-gutter);
+  }
+
+  .proposal-bridge {
+    grid-template-columns: 1fr;
+  }
+
+  .space-grid {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .space-card,
+  .space-card--garden {
+    min-height: 31rem;
+    grid-row: auto;
+  }
+
+  .space-card--bar,
+  .space-card--seat {
+    min-height: 24rem;
+  }
+
+  .drink-selector {
+    overflow-x: auto;
+  }
+
+  .drink-selector button {
+    flex: 0 0 auto;
+  }
+
+  .drink-stage {
+    min-height: 42rem;
+  }
+
+  .drink-workbench[data-exploded="false"] .drink-stage {
+    min-height: 36rem;
+  }
+
+  .drink-stage__media {
+    width: min(64%, 19rem);
+  }
+
+  .drink-layer {
+    width: 42%;
+    padding: var(--space-2) 0;
+  }
+
+  .drink-layer[data-position="0"] {
+    top: 7%;
+    left: 4%;
+  }
+
+  .drink-layer[data-position="1"] {
+    top: 9%;
+    right: 4%;
+  }
+
+  .drink-layer[data-position="2"] {
+    bottom: 16%;
+    left: 4%;
+  }
+
+  .drink-layer[data-position="3"] {
+    right: 4%;
+    bottom: 14%;
+  }
+
+  .drink-inspector {
+    padding: var(--space-6);
+  }
+
+  .direction-switcher,
+  .proposal-facts,
+  .proposal-roles {
+    grid-template-columns: 1fr;
+  }
+
+  .direction-switcher button {
+    min-height: 13rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .direction-switcher button:last-child {
+    border-bottom: 0;
+  }
+
+  .direction-detail {
+    grid-template-columns: 1fr;
+    padding: var(--space-5);
+  }
+
+  .proposal-facts article {
+    min-height: 10rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .proposal-facts article:last-child {
+    border-bottom: 0;
+  }
+
+  .proposal-facts strong {
+    margin: var(--space-4) 0 var(--space-2);
+  }
+
+  .proposal-timeline li {
+    grid-template-columns: 2.5rem 5rem 1fr;
+  }
+
+  .proposal-roles article:first-child {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .proposal-close {
+    min-height: 42rem;
+    padding-right: var(--space-5);
+    padding-left: var(--space-5);
+  }
+
+  .proposal-close > small {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .entrance__garden,
+  .entrance__architecture,
+  .entrance__foliage {
+    transform: none !important;
+  }
+
+  .drink-stage__media {
+    transform: translate(-50%, -50%) !important;
+  }
+}

@@ -1,13 +1,13 @@
-# 春咖咖 · 雨林咖啡互动体验
+# 春咖咖 · 可进入的合作提案
 
-一个从雨夜门头进入、经过概念菜单与三题味觉测试，再展开咖啡风味、云南产地和 72 小时场景小试机制的单页互动站。
+这是一个以合作方案为主线的单页互动站。用户先拖动门头进入真实空间，再旋转、拆解真实饮品，最后查看空间叙事、饮品共创与 72H 场景小试方案。
 
 ## 当前内容边界
 
-- 门头、产品与产地图均为本项目原创概念视觉。
-- 三杯饮品名称、配方和溯源信息是体验演示，不代表品牌官方菜单。
-- 正式上线前需要用品牌确认的 Logo、实拍门头、真实菜单和批次数据替换。
-- 页面不采集用户数据，不自动播放音频。
+- 门店与饮品均使用用户提供的真实照片；建筑效果图只标记为“建筑意向图”。
+- 发布图片已重新裁切，移除社交账号水印、手机 UI 和可识别人脸；原始附件不进入 `public/`。
+- 未确认的官方品名、配方、价格和产地均明确写为“待品牌确认”。
+- 页面不采集用户数据，不自动播放音频，不加载外部 3D 模型。
 
 ## 本地运行
 
@@ -15,10 +15,10 @@
 
 ```bash
 npm install
-npm run dev
+npm run dev -- --port 3004
 ```
 
-打开 `http://localhost:3000/`。
+打开 `http://localhost:3004/`。
 
 ## 验证
 
@@ -26,23 +26,25 @@ npm run dev
 npm run typecheck
 npm run lint
 npm test
+npm audit
 ```
 
-`npm test` 会运行推荐逻辑单元测试、生产构建和服务端 HTML 渲染测试。
-
-> Windows 上 `vinext start` 0.0.50 的本地静态文件缓存会保留反斜杠，可能导致生产资源 404。开发服务器与 Sites 的 Linux 生产部署不受此本机路径问题影响。
+`npm test` 会运行旧推荐逻辑回归、V2 门头/饮品/提案交互测试、生产构建和服务端 HTML 验证。真实浏览器 QA 还覆盖 375、768、1280 三档视口、键盘路径、控制台与图片加载。
 
 ## 结构
 
-- `DESIGN.md`：视觉系统、动效语言和响应式约束。
-- `app/components/`：首屏、菜单、问答、杯体拆解、产地与活动章节。
-- `app/lib/coffee.ts`：类型安全的概念菜单与推荐规则。
-- `public/images/`：原创主视觉与产品/产地图片。
-- `docs/agentic/spring-coffee-interactive-experience/`：需求、计划、决策与验证记录。
+- `DESIGN.md`：V2 视觉、动效、素材和内容边界。
+- `app/components/ImmersiveEntrance.tsx`：门头拖拽、键盘解锁和入场。
+- `app/components/SpaceProof.tsx`：真实空间证据。
+- `app/components/DrinkLab.tsx`：饮品旋转、拆解、信息层和切换。
+- `app/components/ProposalStory.tsx`：合作方向、机制、时间线与执行清单。
+- `app/styles/v2-*.css`：按基础、入口、内容、提案、响应式拆分的设计系统。
+- `docs/agentic/spring-coffee-interactive-experience/`：规格、计划、决策和验证记录。
 
-## 设计与技术
+## 技术
 
 - React 19 / Vinext / TypeScript
 - GSAP ScrollTrigger / Lenis
+- Pointer Events / CSS 3D / Reduced Motion
 - Lucide 图标
-- Sites 托管
+- Sites 私有托管

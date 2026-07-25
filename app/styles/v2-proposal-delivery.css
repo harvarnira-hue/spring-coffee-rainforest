@@ -1,0 +1,170 @@
+.proposal-timeline {
+  display: grid;
+  grid-template-columns: 0.78fr 1.4fr;
+  gap: var(--space-8);
+  margin-top: var(--space-10);
+}
+
+.proposal-timeline__intro h3 {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.proposal-timeline__intro svg {
+  margin-bottom: var(--space-6);
+  color: var(--copper-bright);
+}
+
+.proposal-timeline ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proposal-timeline li {
+  display: grid;
+  grid-template-columns: 3rem 7rem 1fr;
+  gap: var(--space-4);
+  border-top: 1px solid var(--line);
+  padding: var(--space-5) 0;
+}
+
+.proposal-timeline li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.proposal-timeline li span {
+  color: var(--copper-bright);
+  font-size: var(--type-xs);
+}
+
+.proposal-timeline li strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.proposal-timeline li p {
+  margin: 0;
+  color: var(--bone-muted);
+  font-size: var(--type-sm);
+  line-height: 1.6;
+}
+
+.proposal-roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: var(--space-9);
+  border: 1px solid var(--line);
+}
+
+.proposal-roles article {
+  min-height: 18rem;
+  padding: var(--space-7);
+}
+
+.proposal-roles article:first-child {
+  border-right: 1px solid var(--line);
+  background: color-mix(in srgb, var(--forest) 48%, transparent);
+}
+
+.proposal-roles h3 {
+  margin: var(--space-7) 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: 400;
+}
+
+.proposal-roles article > p:last-child {
+  max-width: 31rem;
+  margin: 0;
+  color: var(--bone-muted);
+  font-size: var(--type-body);
+  line-height: 1.85;
+}
+
+.proposal-close {
+  display: grid;
+  min-height: 38rem;
+  place-items: center;
+  align-content: center;
+  margin-top: var(--space-10);
+  padding: var(--space-9) var(--page-gutter);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--forest) 72%, transparent), transparent),
+    url("/images/spring-bar-v2.webp") center 28% / cover;
+  text-align: center;
+}
+
+.proposal-close > svg {
+  margin-bottom: var(--space-5);
+  color: var(--copper-bright);
+}
+
+.proposal-close h3 {
+  max-width: 58rem;
+  margin: var(--space-4) 0 var(--space-7);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.4vw, 5.6rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.08;
+  text-shadow: 0 0.5rem 1.8rem color-mix(in srgb, var(--black) 64%, transparent);
+}
+
+.proposal-close > div:not(.proposal-checklist) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+.text-action {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--bone);
+  font-size: var(--type-sm);
+}
+
+.proposal-checklist {
+  display: grid;
+  max-width: 46rem;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-5) 0;
+  text-align: left;
+}
+
+.proposal-checklist p {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--bone-muted);
+  font-size: var(--type-sm);
+  line-height: 1.6;
+}
+
+.proposal-checklist svg {
+  flex: 0 0 auto;
+  margin-top: 0.18rem;
+  color: var(--moss-bright);
+}
+
+.proposal-close > small {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-7);
+  color: color-mix(in srgb, var(--bone) 62%, transparent);
+  font-size: var(--type-xs);
+  line-height: 1.6;
+}
